@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 1024 1024">
+  <rect x="0" y="0" width="1024" height="1024" rx="220" fill="#15181e"/>
+  <!-- first line: type, scope, summary -->
+  <rect x="340" y="250" width="110" height="84" rx="20" fill="#a78bfa"/>
+  <rect x="470" y="250" width="110" height="84" rx="20" fill="#22d3ee"/>
+  <rect x="600" y="250" width="224" height="84" rx="20" fill="#e5e7eb"/>
+  <!-- branch and its commit -->
+  <path d="M230 160 V 864" stroke="#6d7380" stroke-width="22" fill="none" stroke-linecap="round"/>
+  <circle cx="230" cy="292" r="62" fill="#4ade80" stroke="#15181e" stroke-width="20"/>
+  <!-- bullet points -->
+  <g fill="#6d7380">
+    <circle cx="372" cy="480" r="26"/>
+    <circle cx="372" cy="610" r="26"/>
+    <circle cx="372" cy="740" r="26"/>
+  </g>
+  <g fill="#9aa1ae">
+    <rect x="430" y="454" width="394" height="52" rx="26"/>
+    <rect x="430" y="584" width="310" height="52" rx="26"/>
+    <rect x="430" y="714" width="360" height="52" rx="26"/>
+  </g>
+</svg>
