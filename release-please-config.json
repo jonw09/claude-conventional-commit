@@ -4,6 +4,7 @@
   "include-component-in-tag": false,
   "bump-minor-pre-major": true,
   "initial-version": "0.1.0",
+  "bootstrap-sha": "4387f96aef4b2e70d18a6d855aabb4941c871e9f",
   "changelog-sections": [
     {
       "type": "feat",
