@@ -25,6 +25,12 @@
       "description": "short: one line. medium: one line and up to 5 bullet points. long: one line and up to 10 bullet points.",
       "options": ["short", "medium", "long"],
       "default": "medium"
+    },
+    "co_author": {
+      "type": "boolean",
+      "title": "Co-author trailer",
+      "description": "On: keep the Co-Authored-By line that credits Claude. Off: leave it out, along with any other line Claude Code adds about itself.",
+      "default": true
     }
   }
 }

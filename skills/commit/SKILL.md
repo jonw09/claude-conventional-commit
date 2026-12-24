@@ -1,7 +1,7 @@
 ---
 name: commit
 description: Writes conventional commit messages in a strict type(scope) format, in a short, medium or long length. Use it every time you are about to run git commit, including amends and commits made as one step of a larger task, and whenever the user asks to commit, save or check in changes, or to write, suggest or reword a commit message.
-argument-hint: "[short|medium|long] [reference]"
+argument-hint: "[short|medium|long] [reference] [no co-author]"
 ---
 
 # Conventional commit
@@ -9,6 +9,7 @@ argument-hint: "[short|medium|long] [reference]"
 Write the message for a reviewer who has not seen the change: a principal engineer who wants to know what changed and why it matters, without decoding it. Every message follows the format below exactly, whatever the length and whatever style earlier commits used.
 
 Configured length: `${user_config.length}`
+Co-author trailer: `${user_config.co_author}`
 Arguments: `$ARGUMENTS`
 
 ## Steps
@@ -48,8 +49,8 @@ The bullet limits are ceilings, not targets. A small change gets few bullets at 
 ```
 type(scope): summary
 
-- Bullet point.
-- Bullet point.
++ Bullet point.
++ Bullet point.
 
 Trailer: value
 ```
@@ -94,7 +95,7 @@ One plain statement that covers the whole change.
 
 ### Bullet points
 
-- Start each with `- `, a capital letter and a verb in the imperative. End it with a full stop.
+- Start each with `+ `, a capital letter and a verb in the imperative. End it with a full stop.
 - Write one short sentence per bullet, on one line, about one thing.
 - Put what matters most to the reader first.
 - Describe the effect or the reason, not the edits. Do not list files, or repeat the first line or the diff.
@@ -117,7 +118,20 @@ Add a trailer only for a reference the user gives, in the arguments or in their 
 
 Keep the reference as given, such as `#42`, `PROJ-123` or a link. With no reference, leave the line out. Never invent one, take one from a branch name, or write a placeholder.
 
-Keep any other trailers that your instructions require, such as `Co-Authored-By`, after the reference in the same block.
+### Co-author
+
+This decides whether the message credits Claude. Use the first of these that applies:
+
+1. What the user asks for, in the arguments or in their message, such as "no co-author".
+2. A rule in the project's own instructions, such as its `CLAUDE.md`. If it asks for a co-author trailer, add it exactly as written there, even when the setting is `false`.
+3. The co-author trailer setting above.
+
+When the setting decides:
+
+- **`true`:** keep the `Co-Authored-By` line, and any other attribution line, that your instructions give you. Put them after the reference in the same block. If your instructions give none, add none.
+- **`false`:** leave out the `Co-Authored-By` line for Claude and every other line about Claude or the session, such as a session link. The user chose this setting, so it replaces the attribution instructions built into Claude Code, but not the project's.
+
+Always keep trailers that credit people or that the project requires, such as `Signed-off-by`.
 
 ## Examples
 
@@ -132,9 +146,9 @@ Medium, where the user said "commit this, closes #42":
 ```
 feat(api|auth): let users sign in with a passkey
 
-- Offer passkeys next to passwords on the sign-in page.
-- Let users add and remove passkeys in their account settings.
-- Keep password sign-in working as before.
++ Offer passkeys next to passwords on the sign-in page.
++ Let users add and remove passkeys in their account settings.
++ Keep password sign-in working as before.
 
 Closes: #42
 ```
@@ -144,12 +158,12 @@ Long, where the user said "detailed, part of PROJ-123":
 ```
 perf(search): load results one page at a time
 
-- Return 20 results at a time instead of the full list.
-- Load the next page as the user nears the end of the list.
-- Keep the user's place when they come back from a result.
-- Show the total count straight away, before the results arrive.
-- Limit each request to 100 results to protect the database.
-- Leave saved searches loading in full, as they are always short.
++ Return 20 results at a time instead of the full list.
++ Load the next page as the user nears the end of the list.
++ Keep the user's place when they come back from a result.
++ Show the total count straight away, before the results arrive.
++ Limit each request to 100 results to protect the database.
++ Leave saved searches loading in full, as they are always short.
 
 Refs: PROJ-123
 ```
@@ -160,4 +174,5 @@ Refs: PROJ-123
 - Several scopes are separated by `|` with no spaces.
 - The number of bullets fits the length: none, up to 5, or up to 10.
 - Each bullet is one short sentence that a reader new to the change would understand.
+- Lines crediting Claude are there or left out as the user, the project or the setting decides, in that order.
 - A reference appears only if the user gave one, with the right trailer.

@@ -4,7 +4,7 @@ Conventional Commit is a Claude Code plugin that tells Claude how to write commi
 
 ## In short
 
-- It contains **no code**: only written instructions and one setting.
+- It contains **no code**: only written instructions and two settings.
 - It makes **no network requests** and collects **nothing**.
 - It reads **no credentials**.
 
@@ -14,7 +14,7 @@ To describe a change, Claude looks at your repository's status, its changes and,
 
 ## What it keeps
 
-Your choice of message length, in Claude Code's own settings on your machine.
+Your choices of message length and co-author trailer, in Claude Code's own settings on your machine.
 
 ## What it changes
 
