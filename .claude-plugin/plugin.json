@@ -23,7 +23,11 @@
       "type": "string",
       "title": "Message length",
       "description": "short: one line. medium: one line and up to 5 bullet points. long: one line and up to 10 bullet points.",
-      "options": ["short", "medium", "long"],
+      "options": [
+        "short",
+        "medium",
+        "long"
+      ],
       "default": "medium"
     },
     "co_author": {
