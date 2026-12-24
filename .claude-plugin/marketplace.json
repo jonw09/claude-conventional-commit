@@ -1,0 +1,14 @@
+{
+  "name": "claude-conventional-commit",
+  "owner": {
+    "name": "jonw09"
+  },
+  "description": "Conventional Commit for Claude Code.",
+  "plugins": [
+    {
+      "name": "conventional-commit",
+      "source": "./",
+      "description": "Clear, consistent conventional commit messages, in the length you choose: short, medium or long."
+    }
+  ]
+}

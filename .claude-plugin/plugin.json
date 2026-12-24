@@ -1,0 +1,30 @@
+{
+  "name": "conventional-commit",
+  "version": "0.1.0",
+  "description": "Writes clear, consistent conventional commit messages whenever Claude commits, in the length you choose: short, medium or long.",
+  "author": {
+    "name": "jonw09"
+  },
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "homepage": "https://github.com/jonw09/claude-conventional-commit",
+  "repository": "https://github.com/jonw09/claude-conventional-commit",
+  "documentationUrl": "https://github.com/jonw09/claude-conventional-commit#readme",
+  "supportUrl": "https://github.com/jonw09/claude-conventional-commit/issues",
+  "privacyPolicyUrl": "https://github.com/jonw09/claude-conventional-commit/blob/main/PRIVACY.md",
+  "keywords": [
+    "git",
+    "commit",
+    "commit-message",
+    "conventional-commits"
+  ],
+  "userConfig": {
+    "length": {
+      "type": "string",
+      "title": "Message length",
+      "description": "short: one line. medium: one line and up to 5 bullet points. long: one line and up to 10 bullet points.",
+      "options": ["short", "medium", "long"],
+      "default": "medium"
+    }
+  }
+}
